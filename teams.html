@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7938058098705095"
+     crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <title>Nitro Type Team Leaderboard</title>
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.11.3/css/jquery.dataTables.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    /* ----------------------------------------------------
+       BASIC RESET & BODY STYLES
+    ---------------------------------------------------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #121212;
+      color: #fff;
+      margin: 0;
+      padding-bottom: 40px;
+    }
+
+    /* ----------------------------------------------------
+       HEADER / NAV BAR
+    ---------------------------------------------------- */
+    .header {
+      background: #1c1c1c;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      border-bottom: 2px solid #4aa3df;
+    }
+    .header .logo {
+      display: flex;
+      align-items: center;
+      font-size: 1.5em;
+      font-weight: 700;
+      color: #fff;
+    }
+    .header .logo span {
+      color: #4aa3df;
+      margin-left: 8px;
+    }
+    .header nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 500;
+    }
+    .header nav a:hover {
+      color: #4aa3df;
+    }
+
+    /* ----------------------------------------------------
+       MAIN WRAPPER
+    ---------------------------------------------------- */
+    .container {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 0 20px;
+    }
+
+    /* Request link */
+    .request-link {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .request-link a {
+      color: #4aa3df;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .request-link a:hover {
+      text-decoration: underline;
+    }
+
+    /* Title & Created by info */
+    h1 {
+      text-align: center;
+      font-size: 2.2em;
+      margin-bottom: 10px;
+    }
+    .created-by {
+      text-align: center;
+      font-size: 1.1em;
+      margin-top: 5px;
+      margin-bottom: 10px;
+    }
+    .created-by a {
+      color: #4aa3df;
+      text-decoration: none;
+    }
+
+    #lastUpdated {
+      text-align: center;
+      font-size: 0.95em;
+      color: #ccc;
+      margin-bottom: 20px;
+    }
+    #teamMessage {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 1.1em;
+      color: #ccc;
+    }
+
+    /* ----------------------------------------------------
+       DATATABLES OVERRIDES (DARK THEME)
+    ---------------------------------------------------- */
+    .dataTables_wrapper {
+      color: #fff;
+      background: #1f1f1f;
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .dataTables_filter label,
+    .dataTables_length label {
+      color: #fff !important;
+    }
+    .dataTables_filter input,
+    .dataTables_length select {
+      background: #333 !important;
+      color: #fff !important;
+      border: 1px solid #444 !important;
+    }
+    .leaderboard-period {
+      display: block;
+      margin: 0 auto 16px;
+      padding: 8px 10px;
+      background: #333;
+      color: #fff;
+      border: 1px solid #4aa3df;
+      border-radius: 4px;
+      font: inherit;
+    }
+    .dataTables_paginate .paginate_button {
+      color: #fff !important;
+      background: #4aa3df !important;
+      border: 1px solid #4aa3df !important;
+      padding: 5px 10px;
+      margin: 2px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+    .dataTables_paginate .paginate_button:hover {
+      background: #6fcc7c !important;
+      border-color: #6fcc7c !important;
+    }
+    .dataTables_paginate .paginate_button.current {
+      background: #fff !important;
+      color: #4aa3df !important;
+      border: 1px solid #4aa3df !important;
+    }
+    .dataTables_info {
+      color: #ccc !important;
+    }
+    table.dataTable {
+      background-color: transparent;
+      width: 100% !important;
+      border-collapse: separate !important;
+      border-spacing: 0;
+    }
+    table.dataTable thead th {
+      background-color: #2a2a2a !important;
+      color: #fff !important;
+      font-weight: 700;
+      border-bottom: 2px solid #4aa3df !important;
+    }
+    table.dataTable tbody td {
+      background-color: #1e1e1e !important;
+      border-bottom: 1px solid #333 !important;
+      padding: 12px;  /* Increased padding for more spacing */
+    }
+    table.dataTable tbody tr:hover td {
+      background-color: #2e2e2e !important;
+    }
+
+    /* Rank/Subtitle styling */
+    .subtitle {
+      color: #888;
+      font-size: 0.85em;
+    }
+    .gold {
+      color: gold;
+      font-weight: bold;
+    }
+    .silver {
+      color: silver;
+      font-weight: bold;
+    }
+    .bronze {
+      color: #cd7f32;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER / NAV -->
+  <div class="header">
+    <div class="logo">
+      NITROTYPE <span>LB</span>
+    </div>
+    <nav>
+      <a href="index.html">Players</a>
+      <a href="teams.html">Teams</a>
+      <a href="indepth.html">In-Depth Search</a>
+      <a href="tierlist.html">Tierlist</a>
+      <a href="season_winners_info.html">Season Winners Info</a>
+      <a href="historic_leaderboards.html">Historic Leaderboards</a>
+    </nav>
+  </div>
+
+  <div class="container">
+    <!-- Google Form request link -->
+    <div class="request-link">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLScn1hSm12gN-W-h3rrm6VpNa9lI_4u2yVuXGqTaEihU4yHc9A/viewform?usp=dialog"
+         target="_blank">
+        Request for a Team to be Added
+      </a>
+    </div>
+
+    <h1>Nitro Type Team Leaderboard</h1>
+    <!-- Created by link -->
+    <div class="created-by">
+      Created by
+      <a href="https://www.nitrotype.com/racer/nincalebgamez" target="_blank">
+        ⚡Nincaleb⚡
+      </a>
+    </div>
+    <div id="lastUpdated">Loading...</div>
+    <label for="leaderboardPeriod" class="subtitle">Leaderboard period</label>
+    <select id="leaderboardPeriod" class="leaderboard-period">
+      <option value="season">Season</option>
+      <option value="hourly">Current Hour (UTC)</option>
+      <option value="rolling24h">Rolling 24 Hours</option>
+      <option value="daily">Today (UTC)</option>
+      <option value="weekly">This Week (UTC)</option>
+      <option value="rolling7d">Rolling 7 Days</option>
+      <option value="monthly">This Month (UTC)</option>
+    </select>
+    <div id="teamMessage">Loading team rankings...</div>
+
+    <table id="teamLeaderboard" class="display">
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Team</th>
+          <th>Total Points</th>
+          <th>Racers</th>
+          <th>Races</th>
+        </tr>
+      </thead>
+    </table>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.datatables.net/1.11.3/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+  <script>
+    const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[char]);
+
+    async function loadTeams() {
+      try {
+        const [metadataResponse, timestampResponse] = await Promise.all([
+          fetch('current_season.json'),
+          fetch('timestamp.txt')
+        ]);
+        if (!metadataResponse.ok || !timestampResponse.ok) {
+          throw new Error('Could not load current season information.');
+        }
+        const metadata = await metadataResponse.json();
+        const timestampText = await timestampResponse.text();
+        const utcDate = new Date(timestampText.replace('Last Updated:', '').trim() + ' UTC');
+        document.getElementById('lastUpdated').textContent =
+          `Season ${metadata.season} · Last updated (your local time): ${utcDate.toLocaleString()}`;
+
+        const table = $('#teamLeaderboard').DataTable({
+          data: [],
+          pageLength: 50,
+          order: [[2, 'desc']],
+          columnDefs: [{ targets: '_all', orderSequence: ['desc', 'asc'] }],
+          dom: '<"top"lf>rt<"bottom"ip>',
+          columns: [
+            { data: 'rank' },
+            {
+              data: 'team',
+              render: team => `<a href="https://nitrotype.com/team/${encodeURIComponent(team)}" target="_blank" rel="noopener" style="color:#6fcc7c">${escapeHtml(team)}</a>`
+            },
+            { data: 'points', render: (data, type) => type === 'display' ? Math.round(data).toLocaleString() : data },
+            { data: 'racers' },
+            { data: 'races', render: (data, type) => type === 'display' ? data.toLocaleString() : data }
+          ]
+        });
+
+        const periodLabels = {
+          season: 'Season',
+          hourly: 'Current Hour (UTC)',
+          rolling24h: 'Rolling 24 Hours',
+          daily: 'Today (UTC)',
+          weekly: 'This Week (UTC)',
+          rolling7d: 'Rolling 7 Days',
+          monthly: 'This Month (UTC)'
+        };
+        async function showPeriod(period) {
+          const files = metadata.leaderboards?.[period] || (period === 'season' ? {
+            teamsCsv: metadata.teamsCsv
+          } : null);
+          if (!files?.teamsCsv) {
+            throw new Error('This leaderboard period is not available yet. It will appear after the next update.');
+          }
+          const csvResponse = await fetch(
+            `${files.teamsCsv}?v=${encodeURIComponent(metadata.updatedAt || Date.now())}`,
+            { cache: 'no-store' }
+          );
+          if (!csvResponse.ok) throw new Error('Could not load the team leaderboard CSV.');
+          const results = Papa.parse(await csvResponse.text(), { header: true, skipEmptyLines: true });
+          if (results.errors.length) throw new Error(results.errors[0].message);
+
+          const teamData = results.data
+            .filter(team => team.Team)
+            .sort((a, b) => Number(b.TotalPoints) - Number(a.TotalPoints))
+            .map((team, index) => ({
+              rank: index + 1,
+              team: team.Team,
+              points: Number(team.TotalPoints) || 0,
+              racers: Number(team.Racers) || 0,
+              races: Number(team.Races) || 0
+            }));
+          table.clear().rows.add(teamData).draw();
+          document.getElementById('teamMessage').textContent = '';
+          document.getElementById('lastUpdated').textContent =
+            `Season ${metadata.season} · ${periodLabels[period]} · Last updated (your local time): ${utcDate.toLocaleString()}`;
+        }
+
+        const periodSelect = document.getElementById('leaderboardPeriod');
+        periodSelect.addEventListener('change', () => {
+          showPeriod(periodSelect.value).catch(error => {
+            console.error('Error loading team leaderboard:', error);
+            document.getElementById('teamMessage').textContent = error.message;
+          });
+        });
+        await showPeriod(periodSelect.value);
+      } catch (error) {
+        console.error('Error loading team leaderboard:', error);
+        document.getElementById('teamMessage').textContent = error.message;
+      }
+    }
+    loadTeams();
+  </script>
+</body>
+</html>
